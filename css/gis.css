@@ -44,6 +44,8 @@ body {
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
+    position: relative;
+    z-index: 800;
 }
 
 .topbar-left,
@@ -151,37 +153,53 @@ body {
 
 .nav-popover {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     right: 0;
-    width: 280px;
+    width: 300px;
     background: var(--bg-surface);
-    border: 1px solid var(--border-light);
+    border: 1px solid #d5dfdb;
     border-radius: 12px;
-    box-shadow: var(--shadow-lg);
-    z-index: 900;
+    box-shadow: 0 16px 36px rgba(15, 23, 20, 0.18), 0 2px 6px rgba(15, 23, 20, 0.06);
+    z-index: 950;
     overflow: hidden;
 }
 
 .popover-header {
     padding: 10px 14px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
     background: var(--bg-subtle);
     border-bottom: 1px solid var(--border-light);
 }
 
 .popover-item {
-    padding: 10px 14px;
-    font-size: 0.8rem;
+    padding: 11px 14px;
+    font-size: 0.81rem;
     line-height: 1.4;
-    border-bottom: 1px solid var(--bg-subtle);
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.popover-item:hover {
+    background: var(--green-soft);
+}
+
+.popover-item:hover strong {
+    color: var(--green-primary);
 }
 
 .popover-item:last-child {
     border-bottom: none;
+}
+
+.popover-item strong {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-main);
 }
 
 .popover-item p {
@@ -363,17 +381,17 @@ body {
     z-index: 1;
 }
 
-/* FLOATING SEARCH BAR */
+/* FLOATING SEARCH BAR (Top-Left, Clear Dropdown Space Below) */
 .map-search-box {
     position: absolute;
     top: 14px;
     left: 14px;
-    z-index: 500;
-    width: 290px;
-    background: rgba(255, 255, 255, 0.92);
+    z-index: 650;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(226, 232, 229, 0.9);
+    border: 1px solid rgba(226, 232, 229, 0.95);
     border-radius: 10px;
     padding: 8px 12px;
     display: flex;
@@ -411,48 +429,70 @@ body {
     top: calc(100% + 6px);
     left: 0;
     right: 0;
+    z-index: 660;
+    max-height: 260px;
+    overflow-y: auto;
     background: var(--bg-surface);
-    border: 1px solid var(--border-light);
+    border: 1px solid #d5dfdb;
     border-radius: 10px;
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(15, 23, 20, 0.18);
 }
 
 .search-item {
     padding: 9px 12px;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     cursor: pointer;
     display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--bg-subtle);
+    flex-direction: column;
+    gap: 2px;
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.12s ease;
+}
+
+.search-item:last-child {
+    border-bottom: none;
+}
+
+.search-item strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.search-item span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
 }
 
 .search-item:hover {
     background: var(--green-soft);
 }
 
-/* FLOATING LAYERS CARD */
+.search-item:hover strong {
+    color: var(--green-primary);
+}
+
+/* FLOATING LAYERS CARD (Lower-Left Corner) */
 .layers-card {
     position: absolute;
-    top: 64px;
+    bottom: 24px;
     left: 14px;
     z-index: 500;
-    width: 230px;
-    background: rgba(255, 255, 255, 0.92);
+    width: 224px;
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(226, 232, 229, 0.9);
+    border: 1px solid rgba(226, 232, 229, 0.92);
     border-radius: var(--radius-md);
-    padding: 12px 14px;
-    box-shadow: 0 8px 24px rgba(15, 23, 20, 0.08), 0 1px 2px rgba(15, 23, 20, 0.04);
+    padding: 11px 13px;
+    box-shadow: 0 8px 24px rgba(15, 23, 20, 0.1), 0 1px 2px rgba(15, 23, 20, 0.04);
 }
 
 .layers-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
+    padding-bottom: 7px;
+    margin-bottom: 6px;
     border-bottom: 1px solid var(--border-light);
 }
 
@@ -460,12 +500,12 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
 }
 
 .layer-count {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     background: var(--green-soft);
     color: var(--green-primary);
     padding: 2px 7px;
@@ -477,8 +517,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 0;
-    font-size: 0.82rem;
+    padding: 5px 0;
+    font-size: 0.8rem;
     cursor: pointer;
 }
 
@@ -532,15 +572,15 @@ body {
     transform: translateX(14px);
 }
 
-/* FLOATING PROJECT CARD */
+/* FLOATING PROJECT CARD (Centered in remaining space to the right of Layers Card) */
 .floating-project-card {
     position: absolute;
     bottom: 24px;
-    left: 50%;
+    left: calc(50% + 92px);
     transform: translateX(-50%);
     z-index: 500;
-    width: 430px;
-    max-width: calc(100% - 96px);
+    width: 410px;
+    max-width: calc(100% - 310px);
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -624,7 +664,7 @@ body {
 }
 
 .project-thumb {
-    width: 112px;
+    width: 104px;
     background:
             repeating-radial-gradient(
                     circle at 20% 80%,
@@ -1357,6 +1397,16 @@ body {
 /* =========================================================
    RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
    ========================================================= */
+@media (max-width: 1200px) {
+    .floating-project-card {
+        left: auto;
+        right: 58px;
+        transform: none;
+        width: 360px;
+        max-width: calc(100% - 310px);
+    }
+}
+
 @media (max-width: 1024px) {
     body {
         height: auto;
@@ -1388,13 +1438,21 @@ body {
         min-height: 540px;
     }
 
+    .floating-project-card {
+        left: auto;
+        right: 58px;
+        transform: none;
+        width: 390px;
+        max-width: calc(100% - 310px);
+    }
+
     .feed-panel {
         overflow-y: visible;
         padding-right: 0;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
     .topbar {
         padding: 10px 14px;
     }
@@ -1444,8 +1502,8 @@ body {
 
     .map-container-wrap,
     #map {
-        height: 520px;
-        min-height: 520px;
+        height: 600px;
+        min-height: 600px;
     }
 
     .map-search-box {
@@ -1453,7 +1511,10 @@ body {
     }
 
     .layers-card {
-        width: calc(100% - 28px);
+        left: 12px;
+        right: 58px;
+        bottom: 215px;
+        width: auto;
         max-width: 240px;
     }
 

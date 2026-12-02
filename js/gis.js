@@ -800,6 +800,19 @@
         }
     });
 
+    // Clicking a message jumps to that project on the map
+    msgPop?.addEventListener("click", (e) => {
+        const item = e.target.closest(".popover-item");
+        if (!item) return;
+        const text = item.textContent.toLowerCase();
+        if (text.includes("cedar creek")) {
+            selectProject("proj-cedar-creek", true);
+        } else if (text.includes("canopy") || text.includes("ndvi")) {
+            selectProject("proj-hood-river", true);
+        }
+        msgPop.classList.add("hidden");
+    });
+
     notifBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
         msgPop?.classList.add("hidden");
@@ -819,7 +832,10 @@
         userMenuPop?.classList.toggle("hidden");
     });
 
-    document.addEventListener("click", () => {
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".map-search-box")) {
+            searchDropdown?.classList.add("hidden");
+        }
         msgPop?.classList.add("hidden");
         notifPop?.classList.add("hidden");
         userMenuPop?.classList.add("hidden");
