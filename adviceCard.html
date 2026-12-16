@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="#">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <!-- Local Styles -->
+    <link rel="stylesheet" href="css/advice.css">
+    <title>Advice generator App</title>
+</head>
+<body>
+<main>
+    <div class="card-container">
+        <p id="adviceID" class="advice-id"></p>
+        <p id="adviceText" class="advice-text"></p>
+        <picture>
+            <source srcset="images/pattern-divider-desktop.svg" media="(min-width: 768px)">
+            <img src="images/pattern-divider-mobile.svg" alt="divider">
+        </picture>
+        <button type="button" id="generateBtn"><img src="images/icon-dice.svg" alt="Generate Advice"></button>
+    </div>
+</main>
+
+<script src="js/advice.js"></script>
+</body>
+</html>

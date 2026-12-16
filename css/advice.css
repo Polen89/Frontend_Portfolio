@@ -1,0 +1,106 @@
+:root {
+    /*primary colors*/
+    --blue-200: hsl(193, 38%, 86%);
+    --green-300: hsl(150, 100%, 66%);
+    /*Neutral Colors*/
+    --blue-600: hsl(217, 19%, 38%);
+    --blue-900: hsl(217, 19%, 24%);
+    --blue-950: hsl(218, 23%, 16%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    background-color: var(--blue-950);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 1.5rem;
+}
+
+.card-container {
+    background-color: var(--blue-900);
+    max-width: 540px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem 2rem;
+    border-radius: 1rem;
+    position: relative;
+}
+
+.advice-id {
+    color: var(--green-300);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.25rem;
+    font-size: 0.8125rem;
+}
+
+.advice-text {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--blue-200);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card-container picture {
+    margin-bottom: 20px;
+}
+
+.card-container picture img {
+    max-width: 100%;
+    display: block;
+}
+
+.card-container button {
+    background: var(--green-300);
+    border-radius: 50%;
+    height: 4rem;
+    width: 4rem;
+    position: absolute;
+    bottom: -2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+
+.card-container button:hover {
+    box-shadow: 0 0 2.5rem var(--green-300);
+}
+
+.card-container button:active {
+    box-shadow: 0 0 1.5rem var(--green-300);
+    transform: translateY(0.5rem);
+}
+
+.card-container button:focus-visible {
+    outline: 2px solid var(--green-300);
+    outline-offset: 4px;
+}
+
+.card-container button img {
+    height: 2rem;
+    width: 2rem;
+}
